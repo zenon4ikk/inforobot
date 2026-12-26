@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ИнфоРобот — Энциклопедия TRIK Studio и Python</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-box">⚡</div>
+      <div>
+        <h1>Инфо<span>Робот</span></h1>
+        <p>Полная энциклопедия блоков, датчиков и Python</p>
+      </div>
+    </div>
+    <input type="text" id="searchInput" placeholder="Поиск: датчик расстояния, светофор, мотор, goto..." />
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-cat="all">📚 Все темы</button>
+    <button class="tab" data-cat="explain">📖 Объяснение (Блоки и Датчики)</button>
+    <button class="tab" data-cat="robot">🤖 Алгоритмы Робототехники</button>
+    <button class="tab" data-cat="info">🐍 Информатика и Python</button>
+    <button class="tab" data-cat="settings">⚙️ Настройки цвета</button>
+  </nav>
+
+  <main id="contentArea" class="bento-grid"></main>
+
+  <section id="settingsArea" class="bento-grid hidden">
+    <div class="card">
+      <span class="pill">Персонализация</span>
+      <h3>🎨 Палитра цветов и оттенков</h3>
+      <p>Выбери любой оттенок акцента, подсветки и фона:</p>
+      <div class="set-row">
+        <label>Главный цвет: <input type="color" id="pickAccent" value="#6366f1"></label>
+        <label>Второй оттенок: <input type="color" id="pickAccent2" value="#38bdf8"></label>
+      </div>
+      <div class="set-row">
+        <label>Фон сайта:
+          <select id="pickBg">
+            <option value="#07090f">Космический тёмный</option>
+            <option value="#000000">Абсолютный чёрный</option>
+            <option value="#111827">Мягкий графит</option>
+            <option value="#091512">Глубокий изумруд</option>
+          </select>
+        </label>
+        <label>Размер текста:
+          <select id="pickFont">
+            <option value="15px">Обычный (15px)</option>
+            <option value="17px">Крупный (17px)</option>
+            <option value="19px">Очень крупный (19px)</option>
+          </select>
+        </label>
+      </div>
+      <div class="controls">
+        <button class="btn" id="resetThemeBtn">Сбросить цвета</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="topicModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close-btn" id="closeModal">✕ Закрыть окно</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
